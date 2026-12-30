@@ -1,3 +1,12 @@
+> **PocketPal Gemma** is an unofficial edition of [PocketPal AI](https://github.com/a-ghorbani/pocketpal-ai), tuned for Gemma 4 on a Pixel 9 Pro XL. It installs beside the official app.
+>
+> - **Math:** LaTeX is drawn as real math, offline.
+> - **Notes:** Pip can save, find and delete notes across chats. They are stored in the app on the phone.
+> - **Shorter thinking:** capped at 256 tokens, about 20 to 35 seconds on that phone.
+> - **No Firebase:** sharing benchmarks and sending feedback are off.
+>
+> Android, arm64 only. For everything else, use the official app and report its bugs there.
+
 <div align="center">
 
 <img src="src/assets/pocketpal-dark-v2.png" alt="PocketPal AI logo" width="120" />

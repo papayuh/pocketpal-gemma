@@ -896,6 +896,13 @@ class PalStore {
         parameters: {},
         parameterSchema: [],
         capabilities: {},
+        pact: {
+          talents: [
+            {name: 'save_note', necessity: 'optional'},
+            {name: 'search_notes', necessity: 'optional'},
+            {name: 'delete_note', necessity: 'optional'},
+          ],
+        },
         color: ['#0E0D0C', '#FAFAFA'],
         source: 'local',
       };
