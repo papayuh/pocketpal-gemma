@@ -5,13 +5,13 @@ import {
 
 describe('reasoningBudgetTokens', () => {
   it.each([
-    [2048, 1024],
-    [4096, 2048],
-    [8192, 4096],
-    [2049, 1024],
+    [2048, 256],
+    [8192, 256],
+    [512, 256],
+    [401, 200],
     [3, 1],
     [2, 1],
-  ])('gives half of a %i-token window: %i', (nCtx, expected) => {
+  ])('gives a %i-token window %i tokens', (nCtx, expected) => {
     expect(reasoningBudgetTokens(nCtx)).toBe(expected);
   });
 

@@ -244,10 +244,10 @@ describe('useChatSession reasoning budget', () => {
   it('sends half the loaded window and the wrap-up message with thinking on', async () => {
     setSettings({enable_thinking: true});
     useLocalModel();
-    loadWindow(2048);
+    loadWindow(256);
     const captured = captureCompletionParams();
     await send();
-    expect(captured.current.thinking_budget_tokens).toBe(1024);
+    expect(captured.current.thinking_budget_tokens).toBe(128);
     expect(captured.current.thinking_budget_message).toBe(
       REASONING_BUDGET_MESSAGE,
     );
@@ -259,13 +259,13 @@ describe('useChatSession reasoning budget', () => {
   it('reads the loaded window, not a context size waiting for the next load', async () => {
     setSettings({enable_thinking: true});
     useLocalModel();
-    loadWindow(4096);
+    loadWindow(384);
     const pendingNCtx = modelStore.contextInitParams.n_ctx;
     modelStore.contextInitParams.n_ctx = 8192;
     const captured = captureCompletionParams();
     await send();
     modelStore.contextInitParams.n_ctx = pendingNCtx;
-    expect(captured.current.thinking_budget_tokens).toBe(2048);
+    expect(captured.current.thinking_budget_tokens).toBe(192);
   });
 
   it('keeps the graded effort alongside the reasoning budget', async () => {
@@ -285,10 +285,10 @@ describe('useChatSession reasoning budget', () => {
     };
     modelStore.models = [model] as any;
     modelStore.activeModelId = model.id;
-    loadWindow(2048);
+    loadWindow(256);
     const captured = captureCompletionParams();
     await send();
-    expect(captured.current.thinking_budget_tokens).toBe(1024);
+    expect(captured.current.thinking_budget_tokens).toBe(128);
     expect(captured.current.chat_template_kwargs?.reasoning_effort).toBe(
       'high',
     );
@@ -373,10 +373,10 @@ describe('useChatSession reasoning budget', () => {
       chatSessionStore.getCurrentCompletionSettings as jest.Mock
     ).mockResolvedValue(stored);
     useLocalModel();
-    loadWindow(2048);
+    loadWindow(256);
     const captured = captureCompletionParams();
     await send();
-    expect(captured.current.thinking_budget_tokens).toBe(1024);
+    expect(captured.current.thinking_budget_tokens).toBe(128);
     expect(stored).not.toHaveProperty('thinking_budget_tokens');
     expect(stored).not.toHaveProperty('thinking_budget_message');
   });
